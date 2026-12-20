@@ -48,5 +48,3 @@ Daya: baterai AA x4 -> slide switch -> LM2596 (5 V) -> VIN ESP32.
 2. Buka `heart-alert-system.ino` di Arduino IDE, pilih board ESP32, lalu upload.
 3. Sambungkan HP ke WiFi `Fonnte-ESP32` (password `fonnte123`) untuk mengatur WiFi.
 4. Tempelkan jari ke sensor saat layar meminta.
-
-> `secrets.h` sudah masuk `.gitignore`. Jangan pernah di-commit.

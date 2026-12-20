@@ -1,0 +1,493 @@
+{
+  "version": 1,
+  "name": "Heart Alert System",
+  "parts": [
+    {
+      "id": "bb1",
+      "type": "breadboard",
+      "props": {},
+      "x": 2040,
+      "y": 240,
+      "rot": 0
+    },
+    {
+      "id": "esp321",
+      "type": "esp32",
+      "props": {
+        "wifiRssi": -52,
+        "wifiSsid": "Mokxi-Lab",
+        "wifiPassword": "breadboard",
+        "wifiMac": ""
+      },
+      "x": 1740,
+      "y": 140,
+      "rot": 0
+    },
+    {
+      "id": "led1",
+      "type": "led",
+      "props": {
+        "color": "red"
+      },
+      "x": 2800,
+      "y": 280,
+      "rot": 0
+    },
+    {
+      "id": "r1",
+      "type": "resistor",
+      "props": {
+        "value": 1000,
+        "power": "1/4 W"
+      },
+      "x": 2740,
+      "y": 340,
+      "rot": 0
+    },
+    {
+      "id": "r2",
+      "type": "resistor",
+      "props": {
+        "value": 1000,
+        "power": "1/4 W"
+      },
+      "x": 2880,
+      "y": 340,
+      "rot": 0
+    },
+    {
+      "id": "led2",
+      "type": "led",
+      "props": {
+        "color": "yellow"
+      },
+      "x": 2940,
+      "y": 280,
+      "rot": 0
+    },
+    {
+      "id": "led3",
+      "type": "led",
+      "props": {
+        "color": "green"
+      },
+      "x": 3080,
+      "y": 280,
+      "rot": 0
+    },
+    {
+      "id": "r3",
+      "type": "resistor",
+      "props": {
+        "value": 1000,
+        "power": "1/4 W"
+      },
+      "x": 3020,
+      "y": 340,
+      "rot": 0
+    },
+    {
+      "id": "battery1",
+      "type": "battery",
+      "props": {
+        "kind": "aa4",
+        "charge": 100,
+        "capacity": 0,
+        "holder": "leads",
+        "on": true
+      },
+      "x": 1760,
+      "y": -260,
+      "rot": 0
+    },
+    {
+      "id": "lm25961",
+      "type": "lm2596",
+      "props": {
+        "volts": 5
+      },
+      "x": 1360,
+      "y": 260,
+      "rot": 0
+    },
+    {
+      "id": "sw1",
+      "type": "slideswitch",
+      "props": {
+        "ui_keys": "Space"
+      },
+      "x": 2000,
+      "y": -180,
+      "rot": 0
+    },
+    {
+      "id": "oled1",
+      "type": "ssd1306",
+      "props": {
+        "address": 60
+      },
+      "x": 2480,
+      "y": -80,
+      "rot": 0
+    },
+    {
+      "id": "max301021",
+      "type": "max30102",
+      "props": {
+        "temperature": 31
+      },
+      "x": 2220,
+      "y": -20,
+      "rot": 0
+    },
+    {
+      "id": "led4",
+      "type": "led",
+      "props": {
+        "color": "blue"
+      },
+      "x": 3220,
+      "y": 280,
+      "rot": 0
+    },
+    {
+      "id": "r4",
+      "type": "resistor",
+      "props": {
+        "value": 1000,
+        "power": "1/4 W"
+      },
+      "x": 3160,
+      "y": 340,
+      "rot": 0
+    }
+  ],
+  "wires": [
+    {
+      "id": "w2",
+      "from": "led1:C",
+      "to": "bb1:tn33",
+      "color": "#8a5cf5",
+      "bends": [
+        {
+          "x": 2860,
+          "y": 340
+        },
+        {
+          "x": 2860,
+          "y": 220
+        },
+        {
+          "x": 2840,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "w4",
+      "from": "led2:C",
+      "to": "bb1:tn39",
+      "color": "#20b2c6",
+      "bends": [
+        {
+          "x": 3000,
+          "y": 340
+        },
+        {
+          "x": 3000,
+          "y": 220
+        },
+        {
+          "x": 2980,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "w5",
+      "from": "led3:C",
+      "to": "bb1:tn45",
+      "color": "#d94f9c",
+      "bends": [
+        {
+          "x": 3140,
+          "y": 340
+        },
+        {
+          "x": 3140,
+          "y": 220
+        },
+        {
+          "x": 3120,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "w1",
+      "from": "lm25961:OUT+",
+      "to": "esp321:VIN",
+      "color": "#d94f9c",
+      "bends": [
+        {
+          "x": 1600,
+          "y": 300
+        },
+        {
+          "x": 1600,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "from": "lm25961:OUT-",
+      "to": "esp321:GND",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 1680,
+          "y": 340
+        },
+        {
+          "x": 1680,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "w6",
+      "from": "esp321:3V3",
+      "to": "bb1:tp1",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 2000,
+          "y": 480
+        },
+        {
+          "x": 2000,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "w7",
+      "from": "esp321:GND",
+      "to": "bb1:tn1",
+      "color": "#2f6fed",
+      "bends": [
+        {
+          "x": 1340,
+          "y": 440
+        },
+        {
+          "x": 1340,
+          "y": 140
+        },
+        {
+          "x": 2080,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "w21",
+      "from": "max301021:GND",
+      "to": "bb1:tn10",
+      "color": "#2f6fed"
+    },
+    {
+      "id": "w22",
+      "from": "max301021:VIN",
+      "to": "bb1:tp12",
+      "color": "#e14b4b"
+    },
+    {
+      "id": "w23",
+      "from": "max301021:SDA",
+      "to": "esp321:D21",
+      "color": "#e8a33d"
+    },
+    {
+      "id": "w24",
+      "from": "max301021:SCL",
+      "to": "esp321:D22",
+      "color": "#1f9d55"
+    },
+    {
+      "id": "w14",
+      "from": "oled1:GND",
+      "to": "bb1:tn16",
+      "color": "#20b2c6",
+      "bends": [
+        {
+          "x": 2540,
+          "y": -120
+        },
+        {
+          "x": 2440,
+          "y": -120
+        }
+      ]
+    },
+    {
+      "id": "w15",
+      "from": "oled1:VCC",
+      "to": "bb1:tp18",
+      "color": "#d94f9c",
+      "bends": [
+        {
+          "x": 2560,
+          "y": -160
+        },
+        {
+          "x": 2480,
+          "y": -160
+        }
+      ]
+    },
+    {
+      "id": "w16",
+      "from": "oled1:SCL",
+      "to": "esp321:D22",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 2580,
+          "y": -80
+        },
+        {
+          "x": 2260,
+          "y": -80
+        },
+        {
+          "x": 2260,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "w17",
+      "from": "oled1:SDA",
+      "to": "esp321:D21",
+      "color": "#e14b4b"
+    },
+    {
+      "id": "w18",
+      "from": "r1:1",
+      "to": "esp321:D18",
+      "color": "#2f6fed"
+    },
+    {
+      "id": "w19",
+      "from": "r2:1",
+      "to": "esp321:D23",
+      "color": "#1f9d55"
+    },
+    {
+      "id": "w20",
+      "from": "r3:1",
+      "to": "esp321:D19",
+      "color": "#e8a33d"
+    },
+    {
+      "id": "w9",
+      "from": "battery1:V+",
+      "to": "sw1:1",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 1800,
+          "y": -80
+        },
+        {
+          "x": 2020,
+          "y": -80
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "from": "battery1:V-",
+      "to": "sw1:2",
+      "color": "#2f6fed",
+      "bends": [
+        {
+          "x": 1840,
+          "y": -40
+        },
+        {
+          "x": 2040,
+          "y": -40
+        }
+      ]
+    },
+    {
+      "id": "w11",
+      "from": "sw1:2",
+      "to": "lm25961:IN-",
+      "color": "#1f9d55",
+      "bends": [
+        {
+          "x": 2040,
+          "y": -100
+        },
+        {
+          "x": 1300,
+          "y": -100
+        },
+        {
+          "x": 1300,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "w28",
+      "from": "sw1:1",
+      "to": "lm25961:IN+",
+      "color": "#e8a33d",
+      "bends": [
+        {
+          "x": 2020,
+          "y": 20
+        },
+        {
+          "x": 1260,
+          "y": 20
+        },
+        {
+          "x": 1260,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "w6b",
+      "from": "led4:C",
+      "to": "bb1:tn50",
+      "color": "#2f6fed",
+      "bends": [
+        {
+          "x": 3280,
+          "y": 340
+        },
+        {
+          "x": 3280,
+          "y": 220
+        },
+        {
+          "x": 3240,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "w25",
+      "from": "r4:1",
+      "to": "esp321:D27",
+      "color": "#20b2c6"
+    }
+  ]
+}
